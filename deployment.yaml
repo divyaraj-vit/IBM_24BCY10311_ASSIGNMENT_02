@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: exploremp
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: exploremp
+
+  template:
+
+    metadata:
+      labels:
+        app: exploremp
+
+    spec:
+      containers:
+
+      - name: exploremp
+
+        image: exploremp:latest
+
+        imagePullPolicy: Never
+
+        ports:
+
+        - containerPort: 80
